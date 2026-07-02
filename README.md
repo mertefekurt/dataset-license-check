@@ -6,12 +6,12 @@
 
 Audit dataset license notes for usage rights, attribution, and commercial limits. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
 
-## Input Contract 49
+## Input Contract
 
 Accepts dataset license note. The reader supports plain text, JSON, JSONL, and CSV so the
 tool can fit into scripts, CI jobs, and review exports.
 
-## CLI Walkthrough 49
+## CLI Walkthrough
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -20,7 +20,7 @@ dataset-license-check examples/sample.txt --json --fail-on medium
 python -m dataset_license_check --help
 ```
 
-## Rule Surface 49
+## Rule Surface
 
 | Rule | Severity | Meaning |
 |---|---:|---|
@@ -28,7 +28,7 @@ python -m dataset_license_check --help
 | `missing-attribution` | medium | attribution requirements missing |
 | `commercial-unknown` | low | commercial use unclear |
 
-## Validation Notes 49
+## Validation Notes
 
 ```bash
 ruff check .
