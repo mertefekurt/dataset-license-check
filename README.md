@@ -1,48 +1,45 @@
-# dataset-license-check
+# Dataset License Check
 
-> Audit dataset license notes for usage rights, attribution, and commercial limits.
+![Dataset License Check cover](assets/readme-cover.svg)
 
-## Field memo Overview
+> Audit dataset license notes for usage rights, attribution, and commercial limits
 
-Audit dataset license notes for usage rights, attribution, and commercial limits. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
+![stack](https://img.shields.io/badge/stack-Python-b45309?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-be185d?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-4b5563?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-2563eb?style=flat-square)
 
-## Input Contract
+## At a glance
 
-Accepts dataset license note. The reader supports plain text, JSON, JSONL, and CSV so the
-tool can fit into scripts, CI jobs, and review exports.
+| Area | Detail |
+| --- | --- |
+| Focus | dataset readiness |
+| Command | `dataset-license-check` |
+| Formats | text, JSON, JSONL, CSV |
+| Output | Markdown table or JSON |
 
-## CLI Walkthrough
+## What it checks
+
+| Rule | Severity | What it catches |
+| --- | --- | --- |
+| `unknown-license` | high | dataset license unknown |
+| `missing-attribution` | medium | attribution requirements missing |
+| `commercial-unknown` | low | commercial use unclear |
+
+## Try it locally
 
 ```bash
 python -m pip install -e ".[dev]"
 dataset-license-check examples/sample.txt
 dataset-license-check examples/sample.txt --json --fail-on medium
-python -m dataset_license_check --help
 ```
 
-## Rule Surface
+## Notes from the code
 
-| Rule | Severity | Meaning |
-|---|---:|---|
-| `unknown-license` | high | dataset license unknown |
-| `missing-attribution` | medium | attribution requirements missing |
-| `commercial-unknown` | low | commercial use unclear |
+`rules.py` keeps the project policy explicit, while `core.py` handles parsing and report rendering. The CLI stays thin on purpose so the checks are easy to test.
 
-## Validation Notes
+## Verify
 
 ```bash
+python -m pip install -e ".[dev]"
 ruff check .
 pytest
 python -m dataset_license_check --help
 ```
-
-Example risky input:
-
-```text
-license unknown attribution missing commercial unknown
-```
-
-Architecture: `cli.py` handles arguments, `core.py` reads and evaluates records, and
-`rules.py` keeps the project-specific policy explicit.
-
-License: MIT.
