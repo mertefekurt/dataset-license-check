@@ -1,44 +1,36 @@
 # Dataset License Check
 
+> A small command-line review pass for dataset readiness.
+
 ![Dataset License Check cover](assets/readme-cover.svg)
 
-> Audit dataset license notes for usage rights, attribution, and commercial limits
+Audit dataset license notes for usage rights, attribution, and commercial limits. The repository is intentionally plain: a small command, a visible rule surface, and enough examples to make the behavior inspectable.
 
-![stack](https://img.shields.io/badge/stack-Python-b45309?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-be185d?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-4b5563?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-2563eb?style=flat-square)
+## Signals in plain English
 
-## At a glance
+- `unknown-license` (high): dataset license unknown. Fix: resolve license before use.
+- `missing-attribution` (medium): attribution requirements missing. Fix: document attribution.
+- `commercial-unknown` (low): commercial use unclear. Fix: check commercial rights.
 
-| Area | Detail |
-| --- | --- |
-| Focus | dataset readiness |
-| Command | `dataset-license-check` |
-| Formats | text, JSON, JSONL, CSV |
-| Output | Markdown table or JSON |
+## Input and report
 
-## What it checks
+The reader accepts text, JSON, JSONL, or CSV. The default report is readable in a terminal or pull request; `--json` keeps the same findings available to automation.
 
-| Rule | Severity | What it catches |
-| --- | --- | --- |
-| `unknown-license` | high | dataset license unknown |
-| `missing-attribution` | medium | attribution requirements missing |
-| `commercial-unknown` | low | commercial use unclear |
-
-## Try it locally
+## Demo
 
 ```bash
+git clone https://github.com/mertefekurt/dataset-license-check.git
+cd dataset-license-check
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -e ".[dev]"
 dataset-license-check examples/sample.txt
-dataset-license-check examples/sample.txt --json --fail-on medium
+dataset-license-check examples/sample.txt --json
 ```
 
-## Notes from the code
-
-`rules.py` keeps the project policy explicit, while `core.py` handles parsing and report rendering. The CLI stays thin on purpose so the checks are easy to test.
-
-## Verify
+## Sanity checks
 
 ```bash
-python -m pip install -e ".[dev]"
 ruff check .
 pytest
 python -m dataset_license_check --help
