@@ -1,5 +1,7 @@
 # dataset-license-check
 
+This project is now part of [recordlint](https://github.com/mertefekurt/recordlint) as `recordlint check dataset-license-check`. This repository is archived.
+
 Audit dataset license notes for usage rights, attribution, and commercial limits.
 
 It is a small command-line checker with no dependencies. Give it a file of short, plain-language records and it reports the ones that match a known problem.
